@@ -23,3 +23,5 @@ data/*.csv
 !data/final_dataset.csv
 # Anciennes sauvegardes et brouillons locaux
 archive/
+
+mlflow.db*

@@ -1,0 +1,101 @@
+# ML Governance & CI/CD — Prédiction du retrait étudiant sur 28 jours (OULAD)
+
+Ce projet met en place un pipeline de gouvernance ML permettant d'évaluer des modèles candidats avant toute promotion en production à partir du dataset **OULAD (Open University Learning Analytics Dataset)**. L'objectif métier est de prédire le risque de retrait d'un étudiant sur la base des informations disponibles durant ses **28 premiers jours**.
+
+## 1. Périmètre et gouvernance
+
+Quatre dimensions sont contrôlées avant validation :
+1. **Performance du modèle** (`PR-AUC >= 0,30`, `Recall >= 0,55`, `Precision >= 0,25`).
+2. **Data Drift** (comparaison des cohortes `2013B`/`2013J` vs `2014B`/`2014J`, seuils PSI `< 0,10` PASS, `0,10–0,25` WARNING, `> 0,25` FAIL, et surveillance catégorielle de `code_module`).
+3. **Fairness** (attribut sensible `gender`, écarts maximaux `<= 0,10` sur *Selection Rate*, *True Positive Rate* et *False Positive Rate*).
+4. **Complétude de la Model Card** (`model_card.md` et son validateur automatique).
+
+### Règle de décision GO / NO-GO
+- **Performance FAIL** → `NO-GO`
+- **Fairness FAIL** → `NO-GO`
+- **Drift FAIL** → `NO-GO`
+- **Model Card incomplète** → `NO-GO`
+- **Tous les contrôles obligatoires conformes** → `GO`
+
+Pour le drift catégoriel, la distinction entre `ALERT` et `FAIL` est conservée : une alerte ne devient non bloquante qu'après une revue documentée conforme à la politique du projet.
+
+---
+
+## 2. Résultats des modèles candidats
+
+Les rapports JSON existants dans `candidates/` sont utilisés en **lecture seule** (ne pas les modifier ni les écraser) :
+
+| Contrôle | Candidate A | Candidate B | Candidate C |
+|---|---:|---:|---:|
+| Performance | GO | GO | GO |
+| Fairness | FAIL | FAIL | PASS |
+| Drift | GO | NO-GO | GO |
+| Décision attendue | **NO-GO** | **NO-GO** | **GO** |
+
+- **Candidate A** : rejeté pour non-conformité **Fairness** (écarts supérieurs au seuil de `0,10`).
+- **Candidate B** : rejeté pour **Drift** (`NO-GO`, issu d'un **stress test simulé** réduisant `total_clicks` de 60 % et faisant passer le PSI de `0,0144` à `0,8109`) ainsi que **Fairness** (`FAIL`, reprenant l'évaluation de Candidate A sans nouvelle évaluation indépendante).
+- **Candidate C** : candidat retenu (`GO`) avec `ThresholdOptimizer` (`Equalized Odds`, objectif `balanced_accuracy_score`) et alerte catégorielle sur `code_module` (`CCC`) examinée et déclarée non bloquante. **Note importante** : pour Candidate C, la `PR-AUC` est calculée à partir des probabilités du modèle de base, tandis que les autres métriques de performance et de fairness reposent sur les prédictions post-traitées par `ThresholdOptimizer`.
+
+---
+
+## 3. Structure du dépôt
+
+```text
+ML_Governance_CICD/
+├── .github/workflows/       # Pipeline CI/CD GitHub Actions
+├── candidates/
+│   ├── candidate_A/         # metrics.json, fairness_results.json, drift_results.json
+│   ├── candidate_B/         # metrics.json, fairness_results.json, drift_results.json
+│   └── candidate_C/         # metrics.json, fairness_results.json, drift_results.json
+├── data/
+│   └── final_dataset.csv    # 27 528 observations éligibles (5 118 retraits / 22 410 sans retrait)
+├── src/
+│   ├── data_prep/           # Préparation et contrôles des données OULAD
+│   ├── training/            # Entraînement et comparaison des modèles (StratifiedGroupKFold, 5 plis, id_student)
+│   ├── monitoring/          # Contrôles performance, fairness et drift
+│   └── governance/          # Moteur de décision GO / NO-GO et journalisation MLflow
+├── tests/                   # Tests automatisés pytest
+├── model_card.md            # Documentation complète du modèle retenu et des contrôles
+├── requirements.txt         # Dépendances Python
+└── README.md
+```
+
+---
+
+## 4. Installation et exécution
+
+### 1. Créer l'environnement virtuel et installer les dépendances
+```bash
+python -m venv .venv
+# Windows PowerShell :
+.\.venv\Scripts\Activate.ps1
+# Linux / macOS :
+source .venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+### 2. Lancer le moteur de décision GO / NO-GO
+```bash
+python -m src.governance.decision_engine
+```
+
+### 3. Enregistrer les résultats dans MLflow et ouvrir l'interface
+```bash
+python -m src.governance.log_mlflow
+mlflow ui --backend-store-uri sqlite:///mlflow.db
+```
+Ouvrir ensuite `http://127.0.0.1:5000` et sélectionner l'expérience **`OULAD_28d_Dropout_Governance`**.
+
+### 4. Lancer les tests unitaires et d'intégration (`pytest`)
+```bash
+pytest
+```
+
+---
+
+## 5. Répartition du travail
+
+- **Partie ML & Monitoring** : préparation d'OULAD (`StratifiedGroupKFold` sur `id_student`), entraînement/comparaison des modèles, contrôles de performance, fairness et drift, génération des 9 rapports JSON.
+- **Partie Gouvernance, Décision & MLflow** : moteur de décision `GO / NO-GO` et journalisation des expériences, paramètres, métriques, statuts et décisions dans MLflow.
+- **Partie Model Card, Tests & CI/CD** : rédaction de `model_card.md`, validateur de complétude, tests `pytest` et workflow GitHub Actions bloquant automatiquement la promotion en cas d'échec d'un contrôle obligatoire.
