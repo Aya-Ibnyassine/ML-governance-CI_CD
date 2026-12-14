@@ -1,0 +1,90 @@
+{
+    "candidate": "candidate_C",
+    "method": "ThresholdOptimizer",
+    "constraint": "equalized_odds",
+    "objective": "balanced_accuracy_score",
+    "sensitive_feature": "gender",
+    "validation": "StratifiedGroupKFold, 5 plis, groupes=id_student",
+    "n_rows": 27528,
+    "performance_mean": {
+        "pr_auc": 0.3135,
+        "accuracy": 0.6205,
+        "balanced_accuracy": 0.6124,
+        "precision": 0.2706,
+        "recall": 0.5995
+    },
+    "performance_std": {
+        "pr_auc": 0.0126,
+        "accuracy": 0.0475,
+        "balanced_accuracy": 0.0113,
+        "precision": 0.0197,
+        "recall": 0.0584
+    },
+    "fold_results": [
+        {
+            "fold": 1,
+            "pr_auc": 0.3314,
+            "accuracy": 0.5466,
+            "balanced_accuracy": 0.6095,
+            "precision": 0.2482,
+            "recall": 0.7097
+        },
+        {
+            "fold": 2,
+            "pr_auc": 0.3071,
+            "accuracy": 0.5842,
+            "balanced_accuracy": 0.5938,
+            "precision": 0.248,
+            "recall": 0.609
+        },
+        {
+            "fold": 3,
+            "pr_auc": 0.3013,
+            "accuracy": 0.6573,
+            "balanced_accuracy": 0.6196,
+            "precision": 0.2852,
+            "recall": 0.5596
+        },
+        {
+            "fold": 4,
+            "pr_auc": 0.3258,
+            "accuracy": 0.6724,
+            "balanced_accuracy": 0.6277,
+            "precision": 0.2969,
+            "recall": 0.5566
+        },
+        {
+            "fold": 5,
+            "pr_auc": 0.3017,
+            "accuracy": 0.6422,
+            "balanced_accuracy": 0.6115,
+            "precision": 0.2745,
+            "recall": 0.5625
+        }
+    ],
+    "threshold": 0.1,
+    "group_metrics": {
+        "F": {
+            "selection_rate": 0.4161,
+            "true_positive_rate": 0.6086,
+            "false_positive_rate": 0.3758
+        },
+        "M": {
+            "selection_rate": 0.4167,
+            "true_positive_rate": 0.5929,
+            "false_positive_rate": 0.3737
+        }
+    },
+    "gaps": {
+        "selection_rate": 0.0006,
+        "true_positive_rate": 0.0157,
+        "false_positive_rate": 0.0021
+    },
+    "status": {
+        "selection_rate": "PASS",
+        "true_positive_rate": "PASS",
+        "false_positive_rate": "PASS"
+    },
+    "overall_decision": "PASS",
+    "note": "PR-AUC calcule sur les probabilites du modele de base. Les autres performances et la fairness utilisent les predictions apres ThresholdOptimizer."
+}

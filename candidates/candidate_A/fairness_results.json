@@ -1,0 +1,37 @@
+{
+  "candidate": "candidate_A",
+  "method": "LogisticRegression",
+  "constraint": null,
+  "objective": null,
+  "sensitive_feature": "gender",
+  "validation": null,
+  "n_rows": null,
+  "threshold": 0.1,
+  "performance_mean": {},
+  "performance_std": {},
+  "fold_results": [],
+  "group_metrics": {
+    "F": {
+      "selection_rate": 0.2831,
+      "true_positive_rate": 0.4849,
+      "false_positive_rate": 0.242
+    },
+    "M": {
+      "selection_rate": 0.502,
+      "true_positive_rate": 0.6892,
+      "false_positive_rate": 0.4552
+    }
+  },
+  "gaps": {
+    "selection_rate": 0.219,
+    "true_positive_rate": 0.2043,
+    "false_positive_rate": 0.2132
+  },
+  "status": {
+    "selection_rate": "FAIL",
+    "true_positive_rate": "FAIL",
+    "false_positive_rate": "FAIL"
+  },
+  "overall_decision": "FAIL",
+  "note": null
+}
