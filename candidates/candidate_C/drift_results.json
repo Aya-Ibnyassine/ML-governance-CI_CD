@@ -1,0 +1,120 @@
+{
+  "reference_period": [
+    "2013B",
+    "2013J"
+  ],
+  "current_period": [
+    "2014B",
+    "2014J"
+  ],
+  "reference_size": 11806,
+  "current_size": 15722,
+  "psi_results": {
+    "total_clicks": {
+      "psi": 0.0144,
+      "status": "PASS",
+      "interpretation": "STABLE"
+    },
+    "active_days": {
+      "psi": 0.0274,
+      "status": "PASS",
+      "interpretation": "STABLE"
+    },
+    "active_resources": {
+      "psi": 0.0932,
+      "status": "PASS",
+      "interpretation": "STABLE"
+    },
+    "date_registration": {
+      "psi": 0.0446,
+      "status": "PASS",
+      "interpretation": "STABLE"
+    },
+    "studied_credits": {
+      "psi": 0.0528,
+      "status": "PASS",
+      "interpretation": "STABLE"
+    },
+    "num_of_prev_attempts": {
+      "psi": 0.003,
+      "status": "PASS",
+      "interpretation": "STABLE"
+    }
+  },
+  "ks_results": {
+    "total_clicks": {
+      "ks_statistic": 0.0413,
+      "p_value": 2.0722370445520398e-10
+    },
+    "active_days": {
+      "ks_statistic": 0.0622,
+      "p_value": 3.757516555167521e-23
+    },
+    "active_resources": {
+      "ks_statistic": 0.1062,
+      "p_value": 1.0265478741836519e-66
+    },
+    "date_registration": {
+      "ks_statistic": 0.0737,
+      "p_value": 2.5719513328445906e-32
+    },
+    "studied_credits": {
+      "ks_statistic": 0.0709,
+      "p_value": 6.380788571202033e-30
+    },
+    "num_of_prev_attempts": {
+      "ks_statistic": 0.0181,
+      "p_value": 0.023723320961728935
+    }
+  },
+  "categorical_results": {
+    "feature": "code_module",
+    "reference_categories": [
+      "AAA",
+      "BBB",
+      "DDD",
+      "EEE",
+      "FFF",
+      "GGG"
+    ],
+    "current_categories": [
+      "AAA",
+      "BBB",
+      "CCC",
+      "DDD",
+      "EEE",
+      "FFF",
+      "GGG"
+    ],
+    "new_categories": {
+      "CCC": {
+        "count": 3520,
+        "proportion_percent": 22.39,
+        "status": "NEW_CATEGORY"
+      }
+    },
+    "missing_categories": [],
+    "decision": "ALERT"
+  },
+  "calibration_results": {
+    "total_clicks": 0.004,
+    "active_days": 0.0032,
+    "active_resources": 0.0036,
+    "date_registration": 0.0019,
+    "studied_credits": 0.0009,
+    "num_of_prev_attempts": 0.0
+  },
+  "overall_decision": "GO",
+  "numeric_psi_decision": "GO",
+  "categorical_decision": "ALERT",
+  "categorical_review": {
+    "category": "CCC",
+    "present_in_training_data": true,
+    "encoder": "OneHotEncoder(handle_unknown='ignore')",
+    "blocking": false,
+    "justification": "CCC est presente dans les donnees d'entrainement. L'alerte indique un changement de composition entre les periodes, mais ne correspond pas a une categorie inconnue du modele."
+  },
+  "candidate": "candidate_C",
+  "scenario_type": "observed_distribution_comparison",
+  "stress_test": null
+}

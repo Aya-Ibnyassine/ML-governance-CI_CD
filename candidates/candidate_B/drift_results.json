@@ -1,0 +1,33 @@
+{
+  "candidate": "candidate_B",
+  "scenario_type": "simulated_drift_stress_test",
+  "reference_period": null,
+  "current_period": null,
+  "reference_size": null,
+  "current_size": null,
+  "psi_results": {
+    "total_clicks": {
+      "psi": 0.8109,
+      "status": "FAIL",
+      "interpretation": "SIGNIFICANT_SIMULATED_DRIFT"
+    }
+  },
+  "ks_results": {},
+  "categorical_results": {},
+  "calibration_results": {},
+  "numeric_psi_decision": "FAIL",
+  "categorical_decision": "NOT_EVALUATED",
+  "categorical_review": null,
+  "stress_test": {
+    "feature": "total_clicks",
+    "reduction": 0.6,
+    "psi_before": 0.0144,
+    "psi_after": 0.8109,
+    "thresholds": {
+      "pass": 0.1,
+      "warning": 0.25
+    },
+    "status": "FAIL"
+  },
+  "overall_decision": "NO-GO"
+}

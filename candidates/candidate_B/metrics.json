@@ -1,0 +1,16 @@
+{
+  "candidate": "candidate_B",
+  "model": "LogisticRegression (class_weight=balanced, sans log1p)",
+  "dataset": "data/final_dataset.csv",
+  "validation": "StratifiedGroupKFold, 5 plis, groupes = id_student, random_state=42",
+  "n_rows": 27528,
+  "pr_auc": 0.3135,
+  "recall": 0.6018,
+  "precision": 0.273,
+  "pr_auc_std": 0.0126,
+  "recall_std": null,
+  "precision_std": null,
+  "pr_auc_min": 0.3013,
+  "recall_min": 0.5709,
+  "precision_min": 0.2609
+}

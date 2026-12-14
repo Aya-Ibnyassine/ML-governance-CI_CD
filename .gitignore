@@ -1,0 +1,25 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual environments & secrets
+.venv/
+venv/
+env/
+.env
+
+# MLflow local artifacts
+mlruns/
+mlartifacts/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+
+data/studentVle.csv
+data/*.csv
+!data/final_dataset.csv
+# Anciennes sauvegardes et brouillons locaux
+archive/
