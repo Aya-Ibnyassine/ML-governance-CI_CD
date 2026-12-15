@@ -98,4 +98,8 @@ pytest
 
 - **Partie ML & Monitoring** : préparation d'OULAD (`StratifiedGroupKFold` sur `id_student`), entraînement/comparaison des modèles, contrôles de performance, fairness et drift, génération des 9 rapports JSON.
 - **Partie Gouvernance, Décision & MLflow** : moteur de décision `GO / NO-GO` et journalisation des expériences, paramètres, métriques, statuts et décisions dans MLflow.
-- **Partie Model Card, Tests & CI/CD** : rédaction de `model_card.md`, validateur de complétude, tests `pytest` et workflow GitHub Actions bloquant automatiquement la promotion en cas d'échec d'un contrôle obligatoire.
+- **Partie Model Card, Tests & CI/CD** :
+  - **Model Card (`model_card.md`)** : documentation du modèle retenu (Candidate C), de son utilisation prévue, des données, de ses performances, de son équité (*Fairness*), de la dérive des données (*Data Drift*), de ses limites et de la décision de gouvernance.
+  - **Validateur automatique (`src/model_card_validator.py`)** : vérification de l'existence de la Model Card, de la présence des 11 sections obligatoires et des informations essentielles. Le validateur retourne un code de sortie `0` si la documentation est conforme et `1` en cas de non-conformité.
+  - **Tests automatisés (`tests/`)** : utilisation de `pytest` pour vérifier la présence et la complétude de la Model Card ainsi que les règles de gouvernance et les décisions GO / NO-GO.
+  - **Intégration continue (GitHub Actions)** : workflow `.github/workflows/ci.yml` qui installe les dépendances, exécute le validateur et lance les tests automatiquement lors des événements Git configurés. Une erreur dans ces vérifications fait échouer le workflow et empêche la validation de cette étape CI.
