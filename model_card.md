@@ -19,6 +19,8 @@ Le modèle a pour objectif de prédire le risque d'abandon des étudiants à par
 
 Il permet d'identifier précocement les étudiants susceptibles d'abandonner afin de faciliter la mise en place d'un accompagnement pédagogique adapté.
 
+L'usage de ce modèle est limité à l'aide à la décision et à l'identification précoce des étudiants nécessitant un accompagnement. Il ne doit pas être utilisé comme seul critère pour prendre une décision administrative ou académique défavorable.
+
 ### Utilisateurs concernés
 
 - Les équipes d'accompagnement pédagogique.
