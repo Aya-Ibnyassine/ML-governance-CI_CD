@@ -26,6 +26,7 @@ def _check_model_card(model_card_path: Path = Path("model_card.md")) -> tuple[bo
     if not model_card_path.exists():
         return False, "Model Card absente (model_card.md)"
 
+    
     try:
         try:
             from src.model_card_validator import validate_model_card
@@ -39,6 +40,7 @@ def _check_model_card(model_card_path: Path = Path("model_card.md")) -> tuple[bo
 
     except Exception as exc:
         return False, f"Erreur lors de la validation de la Model Card : {exc}"
+
 
 
 
