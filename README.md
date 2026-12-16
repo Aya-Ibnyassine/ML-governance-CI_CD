@@ -54,6 +54,7 @@ ML_Governance_CICD/
 │   ├── training/            # Entraînement et comparaison des modèles (StratifiedGroupKFold, 5 plis, id_student)
 │   ├── monitoring/          # Contrôles performance, fairness et drift
 │   └── governance/          # Moteur de décision GO / NO-GO et journalisation MLflow
+├── app.py                   # Interface Streamlit 
 ├── tests/                   # Tests automatisés pytest
 ├── model_card.md            # Documentation complète du modèle retenu et des contrôles
 ├── requirements.txt         # Dépendances Python
@@ -79,22 +80,32 @@ pip install -r requirements.txt
 ```bash
 python -m src.governance.decision_engine
 ```
+### 3. Lancer le tableau de bord (Streamlit)
+Pour visualiser les résultats des contrôles de gouvernance et les décisions GO / NO-GO des trois candidats :
+python -m streamlit run app.py
+Le navigateur ouvre automatiquement le tableau de bord (généralement à l'adresse http://localhost:8501).
 
-### 3. Enregistrer les résultats dans MLflow et ouvrir l'interface
+L'interface permet de :
+- Exécuter les contrôles de gouvernance pour les trois candidats.
+- Visualiser les résultats Performance, Fairness, Data Drift et Model Card.
+- Consulter les motifs de blocage des candidats non conformes.
+- Identifier automatiquement le candidat retenu pour la promotion.
+Résultat attendu : Candidate A et Candidate B sont rejetés (NO-GO), tandis que Candidate C est retenu (GO).
+### 4. Enregistrer les résultats dans MLflow et ouvrir l'interface
 ```bash
 python -m src.governance.log_mlflow
 mlflow ui --backend-store-uri sqlite:///mlflow.db
 ```
 Ouvrir ensuite `http://127.0.0.1:5000` et sélectionner l'expérience **`OULAD_28d_Dropout_Governance`**.
 
-### 4. Lancer les tests unitaires et d'intégration (`pytest`)
+### 5. Lancer les tests unitaires et d'intégration (`pytest`)
 ```bash
 pytest
 ```
 
 ---
 
-## 5. Répartition du travail
+## 6. Répartition du travail
 
 - **Partie ML & Monitoring** : préparation d'OULAD (`StratifiedGroupKFold` sur `id_student`), entraînement/comparaison des modèles, contrôles de performance, fairness et drift, génération des 9 rapports JSON.
 - **Partie Gouvernance, Décision & MLflow** : moteur de décision `GO / NO-GO` et journalisation des expériences, paramètres, métriques, statuts et décisions dans MLflow.
