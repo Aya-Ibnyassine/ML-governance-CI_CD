@@ -1,4 +1,3 @@
-
 name: ML Governance CI Pipeline
 
 on:
@@ -36,3 +35,19 @@ jobs:
       - name: Run automated tests
         run: |
           pytest -v tests/
+
+      - name: Execute GO / NO-GO Governance Gate
+        run: |
+          python -m src.governance.decision_engine
+
+      - name: Log Governance Runs to MLflow
+        if: github.ref == 'refs/heads/main' && success()
+        run: |
+          python -m src.governance.log_mlflow
+
+      - name: Upload MLflow SQLite Audit Artifact
+        if: github.ref == 'refs/heads/main' && success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mlflow-governance-audit
+          path: mlflow.db

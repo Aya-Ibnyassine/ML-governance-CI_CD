@@ -1,5 +1,5 @@
 from __future__ import annotations
-
+import sys
 import json
 from pathlib import Path
 from typing import Any
@@ -27,7 +27,10 @@ def _check_model_card(model_card_path: Path = Path("model_card.md")) -> tuple[bo
         return False, "Model Card absente (model_card.md)"
 
     try:
-        from model_card_validator import validate_model_card
+        try:
+            from src.model_card_validator import validate_model_card
+        except ImportError:
+            from model_card_validator import validate_model_card
 
         if validate_model_card():
             return True, "Model Card valide"
@@ -182,3 +185,7 @@ if __name__ == "__main__":
             f"checks={item['checks']} | blockers={item['blockers']}"
         )
     print(f"Candidat retenu : {summary['selected_candidate']}")
+
+    if not summary["selected_candidate"]:
+        print("BLOQUAGE CI/CD : Aucun candidat retenu (NO-GO).")
+        sys.exit(1)
