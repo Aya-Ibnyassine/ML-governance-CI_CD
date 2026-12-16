@@ -19,40 +19,31 @@ def _load_json(path: Path) -> dict[str, Any]:
         return json.load(f)
 
 
-def _check_model_card(model_card_path: Path = Path("model_card.md")) -> tuple[bool, str]:
-    """Vérifie la complétude de la Model Card (utilise validate_model_card si présent)."""
-    try:
-        from validate_model_card import is_model_card_valid  # type: ignore
 
-        ok, missing = is_model_card_valid(str(model_card_path))
-        if ok:
+def _check_model_card(model_card_path: Path = Path("model_card.md")) -> tuple[bool, str]:
+    """Vérifie la Model Card avec le validateur officiel du projet."""
+
+    if not model_card_path.exists():
+        return False, "Model Card absente (model_card.md)"
+
+    try:
+        from src.model_card_validator import validate_model_card
+
+        if validate_model_card():
             return True, "Model Card valide"
-        return False, f"Model Card incomplète : {', '.join(missing)}"
-    except ImportError:
-        if not model_card_path.exists():
-            return False, "Model Card absente (model_card.md)"
-        content = model_card_path.read_text(encoding="utf-8").strip()
-        required_keywords = [
-            "modèle",
-            "dataset",
-            "validation",
-            "performance",
-            "fairness",
-            "drift",
-            "limite",
-            "usage",
-        ]
-        lower_content = content.lower()
-        missing_kw = [kw for kw in required_keywords if kw not in lower_content]
-        if not content or missing_kw:
-            return False, f"Model Card incomplète (éléments manquants : {missing_kw})"
-        return True, "Model Card vérifiée (contrôle de base)"
+
+        return False, "Model Card incomplète selon le validateur officiel"
+
+    except Exception as exc:
+        return False, f"Erreur lors de la validation de la Model Card : {exc}"
+
 
 
 def evaluate_candidate(
     candidate_name: str,
     candidates_dir: Path = Path("candidates"),
     model_card_path: Path = Path("model_card.md"),
+    model_card_result: tuple[bool, str] | None = None,
 ) -> dict[str, Any]:
     """Évalue un candidat en lecture seule et produit une décision GO / NO-GO."""
     c_dir = candidates_dir / candidate_name
@@ -120,7 +111,11 @@ def evaluate_candidate(
         reasons.append("Drift conforme")
 
     # 4. Model Card
-    mc_ok, mc_msg = _check_model_card(model_card_path)
+    mc_ok, mc_msg = (
+        model_card_result
+        if model_card_result is not None
+        else _check_model_card(model_card_path)
+    )
     model_card_status = "GO" if mc_ok else "FAIL"
     if not mc_ok:
         blockers.append(mc_msg)
@@ -150,21 +145,33 @@ def evaluate_candidate(
     }
 
 
+
 def evaluate_all_candidates(
     candidates: tuple[str, ...] = ("candidate_A", "candidate_B", "candidate_C"),
     candidates_dir: Path = Path("candidates"),
     model_card_path: Path = Path("model_card.md"),
 ) -> dict[str, Any]:
+
+    model_card_result = _check_model_card(model_card_path)
+
     results = [
-        evaluate_candidate(name, candidates_dir, model_card_path)
+        evaluate_candidate(
+            name,
+            candidates_dir,
+            model_card_path,
+            model_card_result,
+        )
         for name in candidates
     ]
+
     selected = [r["candidate"] for r in results if r["final_decision"] == "GO"]
+
     return {
         "results": results,
         "selected_candidate": selected[0] if len(selected) == 1 else None,
         "all_selected_candidates": selected,
     }
+
 
 
 if __name__ == "__main__":
