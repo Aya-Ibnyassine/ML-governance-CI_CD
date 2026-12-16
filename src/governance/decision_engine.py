@@ -27,7 +27,7 @@ def _check_model_card(model_card_path: Path = Path("model_card.md")) -> tuple[bo
         return False, "Model Card absente (model_card.md)"
 
     try:
-        from src.model_card_validator import validate_model_card
+        from model_card_validator import validate_model_card
 
         if validate_model_card():
             return True, "Model Card valide"
