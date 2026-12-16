@@ -90,6 +90,7 @@ L'interface permet de :
 - Visualiser les résultats Performance, Fairness, Data Drift et Model Card.
 - Consulter les motifs de blocage des candidats non conformes.
 - Identifier automatiquement le candidat retenu pour la promotion.
+  
 Résultat attendu : Candidate A et Candidate B sont rejetés (NO-GO), tandis que Candidate C est retenu (GO).
 ### 4. Enregistrer les résultats dans MLflow et ouvrir l'interface
 ```bash
@@ -105,7 +106,7 @@ pytest
 
 ---
 
-## 6. Répartition du travail
+## 5. Répartition du travail
 
 - **Partie ML & Monitoring** : préparation d'OULAD (`StratifiedGroupKFold` sur `id_student`), entraînement/comparaison des modèles, contrôles de performance, fairness et drift, génération des 9 rapports JSON.
 - **Partie Gouvernance, Décision & MLflow** : moteur de décision `GO / NO-GO` et journalisation des expériences, paramètres, métriques, statuts et décisions dans MLflow.
